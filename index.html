@@ -730,7 +730,7 @@ lb.addEventListener('touchend',e=>{
 const moreEl=document.getElementById('more');
 const renderMore=()=>{
   const cards=[];
-  MORE.forEach((a,ai)=>a.cs.forEach((c,ci)=>cards.push(`<button class="pitem" data-a="${ai}" data-c="${ci}"><div class="im"><img src="${c.imgs[0].s}" alt="${a.n} ${c.n}" loading="lazy"></div><h3>${a.n}${c.n?' · '+c.n:''}</h3><span>${a.p?a.p+' · ':''}사진을 눌러 넘겨보기</span></button>`)));
+  MORE.forEach((a,ai)=>a.cs.forEach((c,ci)=>cards.push(`<button class="pitem" data-a="${ai}" data-c="${ci}"><div class="im"><img src="${c.imgs[0].s}" alt="${a.n} ${c.n}" loading="lazy"></div><h3>${a.n}</h3><span>${a.p?a.p+' · ':''}사진을 눌러 넘겨보기</span></button>`)));
   document.getElementById('mgrid').innerHTML=cards.join('');
 };
 const openMore=()=>{moreEl.classList.add('on');document.body.style.overflow='hidden';moreEl.scrollTop=0;renderMore();};
@@ -740,7 +740,7 @@ document.getElementById('moreX').addEventListener('click',closeMore);
 document.getElementById('mgrid').addEventListener('click',e=>{
   const b=e.target.closest('.pitem');if(!b)return;
   const a=MORE[+b.dataset.a],c=a.cs[+b.dataset.c];
-  openLb(c.imgs.map(m=>({s:m.s,c:`${a.n}${c.n?' · '+c.n:''} · ${m.l}`})),0);
+  openLb(c.imgs.map(m=>({s:m.s,c:`${a.n} · ${m.l}`})),0);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&moreEl.classList.contains('on')&&!lb.classList.contains('on'))closeMore();},true);
 
