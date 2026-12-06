@@ -83,6 +83,7 @@ h2 b{font-weight:700;letter-spacing:-.02em}
 .pitem span{font-size:13.5px;color:var(--gray)}
 .pitem .badge{color:#fff;font-size:11px}
 @media(max-width:640px){.pgrid{grid-template-columns:1fr}}
+@media(max-width:640px){#pgrid .pitem.mx{display:none}}
 
 /* 어바웃 */
 .about{background:var(--soft)}
@@ -592,7 +593,7 @@ const visual=c=>c.imgs&&c.imgs.length
   ? `<img src="${IMG[c.imgs[0]]}" alt="${c.n}" loading="lazy">`
   : `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${c.n}">${SVG[c.s]}</svg>`;
 document.getElementById('pgrid').innerHTML=CASES.map((c,i)=>
-`<button class="pitem" data-i="${i}"><div class="im">${visual(c)}</div><h3>${c.n}</h3><span>${c.d}</span></button>`).join('');
+`<button class="pitem${['표선 단독주택','노형 아이파크','노형 뜨란채'].includes(c.n)?'':' mx'}" data-i="${i}"><div class="im">${visual(c)}</div><h3>${c.n}</h3><span>${c.d}</span></button>`).join('');
 document.getElementById('ownImg').src=IMG.owner;
 document.getElementById('heroImg').innerHTML=HERO_IMG
   ? `<img src="${HERO_IMG}" alt="정테리어 시공 사례">`
